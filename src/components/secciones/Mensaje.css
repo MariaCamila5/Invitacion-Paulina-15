@@ -1,0 +1,30 @@
+.mensaje .etiqueta {
+  margin-bottom: 10px;
+}
+
+.mensaje__texto {
+  position: relative;
+  margin: 26px auto 0;
+  max-width: 420px;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: clamp(20px, 5.2vw, 23px);
+  line-height: 1.7;
+  color: var(--texto);
+  text-wrap: pretty;
+}
+
+.mensaje__comilla {
+  display: block;
+  height: 34px;
+  font-family: var(--fuente-titulos);
+  font-style: normal;
+  font-size: 64px;
+  line-height: 1;
+}
+
+.mensaje__firma {
+  margin: 22px 0 0;
+  font-size: clamp(40px, 11vw, 50px);
+  padding: 0 0.15em;
+}

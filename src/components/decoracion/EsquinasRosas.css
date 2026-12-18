@@ -1,0 +1,22 @@
+/* Ramilletes en esquinas: sobresalen un poco del marco pero nunca
+   salen de la sección, para que ninguna flor se vea cortada. */
+.esquinas-rosas {
+  width: clamp(138px, 38vw, 210px);
+  z-index: 2;
+}
+
+.esquinas-rosas--sup {
+  top: -30px;
+  left: -16px;
+}
+
+.esquinas-rosas--inf {
+  bottom: -30px;
+  right: -16px;
+}
+
+/* Deja espacio dentro de la tarjeta para que el texto no quede bajo las flores */
+.con-rosas {
+  padding-top: clamp(88px, 24vw, 112px) !important;
+  padding-bottom: clamp(88px, 24vw, 112px) !important;
+}

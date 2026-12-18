@@ -1,0 +1,49 @@
+.despedida {
+  padding-bottom: calc(clamp(64px, 12vw, 110px) + 40px);
+  background:
+    radial-gradient(90% 70% at 50% 100%, rgba(217, 165, 160, 0.3), transparent 70%),
+    var(--marfil);
+}
+
+.despedida__marco {
+  padding: clamp(84px, 20vw, 100px) clamp(24px, 7vw, 48px) clamp(52px, 11vw, 70px);
+}
+
+.despedida__titulo {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(64px, 18vw, 84px);
+  padding: 0 0.15em;
+}
+
+.despedida__texto {
+  margin: 24px auto 0;
+  font-style: italic;
+}
+
+.despedida__firma-intro {
+  margin: 30px 0 0;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--texto-suave);
+}
+
+.despedida__firma {
+  margin: 0;
+  font-size: clamp(48px, 13vw, 60px);
+  padding: 0 0.15em;
+}
+
+.despedida__xv {
+  margin: 18px 0 0;
+  font-family: var(--fuente-info);
+  font-size: 10.5px;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: var(--rosa-texto);
+}
+
+

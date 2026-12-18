@@ -1,0 +1,283 @@
+/* ============================================================
+   SOBRE CERRADO
+   Proporción 400 × 276. La solapa ocupa el 58 % superior.
+   ============================================================ */
+
+.sobre {
+  position: relative;
+  width: min(84vw, 400px);
+  aspect-ratio: 400 / 276;
+  perspective: 1400px;
+  cursor: pointer;
+  animation: sobre-flotar 5.5s ease-in-out infinite;
+}
+
+.sobre--saliendo {
+  cursor: default;
+}
+
+.sobre__cuerpo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Interior del sobre */
+.sobre__fondo {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #dcc8a8 0%, #e6d6bc 100%);
+  box-shadow:
+    0 34px 60px -26px rgba(90, 62, 28, 0.5),
+    0 10px 22px -12px rgba(90, 62, 28, 0.35);
+}
+
+/* ---------- Carta interior ---------- */
+
+.sobre__carta {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 5%;
+  bottom: 5%;
+  z-index: 2;
+  border-radius: 3px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fffdf8 0%, var(--blanco-calido) 60%, #fbf3e4 100%);
+  box-shadow: 0 -6px 18px -10px rgba(90, 62, 28, 0.35);
+  transform: translateY(0);
+  transition: transform 1.25s var(--transicion-elegante);
+}
+
+.sobre__carta-linea {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(176, 141, 87, 0.6);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 3px #fffcf7, inset 0 0 0 3.6px rgba(217, 165, 160, 0.7);
+}
+
+.sobre__carta-linea::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 0.5px solid rgba(176, 141, 87, 0.35);
+}
+
+.sobre__carta-contenido {
+  position: absolute;
+  inset: 9% 8% auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sobre__carta-contenido > * {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s var(--transicion-elegante);
+}
+
+.sobre__carta-xv {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(13px, 3.4vw, 15px);
+  letter-spacing: 0.45em;
+  padding-left: 0.45em;
+  color: var(--dorado);
+}
+
+.sobre__carta-nombre {
+  font-size: clamp(38px, 11vw, 52px);
+  line-height: 1.2;
+  padding: 0 0.15em;
+}
+
+.sobre__carta-fecha {
+  margin-top: 6px;
+  font-family: var(--fuente-info);
+  font-size: clamp(9px, 2.4vw, 10.5px);
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: var(--texto-suave);
+}
+
+/* ---------- Bolsillo frontal ---------- */
+
+.sobre__frente {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 -1px 2px rgba(90, 62, 28, 0.12));
+  pointer-events: none;
+}
+
+.sobre__nombre {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 11%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(30px, 9vw, 42px);
+  pointer-events: none;
+}
+
+.sobre__nombre .texto-script {
+  padding: 0 0.12em;
+}
+
+.sobre__rosa {
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ---------- Solapa ---------- */
+
+.sobre__solapa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  z-index: 4;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transition: transform 0.95s cubic-bezier(0.45, 0.05, 0.25, 1) 0.32s;
+  pointer-events: none;
+}
+
+.sobre__solapa-cara {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  filter: drop-shadow(0 3px 3px rgba(90, 62, 28, 0.16));
+}
+
+.sobre__solapa-cara--interior {
+  transform: rotateX(180deg);
+  filter: none;
+}
+
+/* ---------- Sello ---------- */
+
+.sobre__sello {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 54%;
+  width: 21%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.5s var(--transicion-elegante),
+    opacity 0.45s ease;
+  filter: drop-shadow(0 4px 6px rgba(90, 62, 28, 0.35));
+}
+
+.sobre__sello .sello {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sobre--cerrado .sobre__sello {
+  animation: sello-latido 3.2s ease-in-out infinite;
+}
+
+/* ============================================================
+   FASES DE APERTURA
+   ============================================================ */
+
+/* 1. El sello se desprende y la solapa gira */
+.sobre--abriendo .sobre__sello,
+.sobre--revelando .sobre__sello,
+.sobre--saliendo .sobre__sello {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.3) rotate(-12deg);
+}
+
+.sobre--abriendo .sobre__solapa,
+.sobre--revelando .sobre__solapa,
+.sobre--saliendo .sobre__solapa {
+  transform: rotateX(180deg);
+}
+
+/* 2. La solapa queda detrás y la carta sube */
+.sobre--revelando .sobre__solapa,
+.sobre--saliendo .sobre__solapa {
+  z-index: 1;
+}
+
+.sobre--revelando .sobre__carta {
+  transform: translateY(-56%);
+}
+
+.sobre--revelando .sobre__carta-contenido > *,
+.sobre--saliendo .sobre__carta-contenido > * {
+  opacity: 1;
+  transform: none;
+}
+
+.sobre--revelando .sobre__carta-contenido > :nth-child(1) {
+  transition-delay: 0.35s;
+}
+.sobre--revelando .sobre__carta-contenido > :nth-child(2) {
+  transition-delay: 0.55s;
+}
+.sobre--revelando .sobre__carta-contenido > :nth-child(3) {
+  transition-delay: 0.75s;
+}
+.sobre--revelando .sobre__carta-contenido > :nth-child(4) {
+  transition-delay: 0.9s;
+}
+
+/* 3. La carta se acerca al invitado */
+.sobre--saliendo .sobre__carta {
+  transform: translateY(-56%) scale(1.06);
+}
+
+@keyframes sobre-flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sello-latido {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre,
+  .sobre--cerrado .sobre__sello {
+    animation: none;
+  }
+  .sobre__solapa {
+    transition-duration: 0.3s;
+    transition-delay: 0s;
+  }
+  .sobre__carta {
+    transition-duration: 0.4s;
+  }
+}

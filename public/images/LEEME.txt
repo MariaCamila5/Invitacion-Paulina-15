@@ -1,0 +1,11 @@
+CARPETA DE FOTOGRAFÍAS
+======================
+Copia aquí las fotografías de Paulina (formato .jpg o .webp, idealmente
+de menos de 400 KB cada una) y escribe sus rutas en
+src/config/invitacion.js → fotos.
+
+Ejemplo:
+  public/images/paulina-portada.jpg  →  portada: '/images/paulina-portada.jpg'
+
+Mientras no haya fotos, la portada muestra el monograma dorado
+y la galería permanece oculta.

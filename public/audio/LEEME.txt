@@ -1,0 +1,10 @@
+CARPETA DE MÚSICA
+=================
+Copia aquí la canción definitiva con el nombre:  cancion.mp3
+
+Ruta final:  public/audio/cancion.mp3
+
+Mientras el archivo no exista, la invitación funciona normalmente
+y el botón de música simplemente no se muestra.
+Si usas otro nombre o formato, cámbialo en src/config/invitacion.js → musica.src
+Consulta el README.md para más detalles.

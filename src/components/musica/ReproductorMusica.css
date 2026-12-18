@@ -1,0 +1,190 @@
+.reproductor {
+  position: fixed;
+  z-index: 50;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 252, 247, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(217, 165, 160, 0.9);
+  box-shadow: 0 10px 26px -14px rgba(90, 62, 28, 0.55);
+  animation: reproductor-entrar 0.8s var(--transicion-elegante) both 0.4s;
+}
+
+.reproductor__boton {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fffcf7;
+  background: var(--oro-boton);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.reproductor__boton:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+.reproductor__icono {
+  width: 18px;
+  height: 18px;
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Indicador de reproducción: barras de ecualizador */
+.reproductor__ecualizador {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  padding-bottom: 13px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.reproductor__ecualizador span {
+  width: 2.5px;
+  height: 6px;
+  border-radius: 2px;
+  background: #fffcf7;
+  transform-origin: bottom;
+}
+
+.reproductor--sonando .reproductor__ecualizador {
+  opacity: 1;
+}
+
+.reproductor--sonando .reproductor__icono {
+  opacity: 0;
+}
+
+.reproductor--sonando .reproductor__boton:hover .reproductor__icono,
+.reproductor--sonando .reproductor__boton:focus-visible .reproductor__icono {
+  opacity: 1;
+}
+
+.reproductor--sonando .reproductor__boton:hover .reproductor__ecualizador,
+.reproductor--sonando .reproductor__boton:focus-visible .reproductor__ecualizador {
+  opacity: 0;
+}
+
+.reproductor--sonando .reproductor__ecualizador span {
+  animation: barra 1s ease-in-out infinite;
+}
+.reproductor--sonando .reproductor__ecualizador span:nth-child(2) {
+  animation-delay: -0.35s;
+}
+.reproductor--sonando .reproductor__ecualizador span:nth-child(3) {
+  animation-delay: -0.7s;
+}
+.reproductor--sonando .reproductor__ecualizador span:nth-child(4) {
+  animation-delay: -0.15s;
+}
+
+/* Halo dorado mientras suena */
+.reproductor--sonando .reproductor__boton::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 165, 160, 0.9);
+  animation: halo 2.4s ease-out infinite;
+}
+
+/* Volumen: solo en pantallas grandes con puntero (el celular usa sus botones) */
+.reproductor__volumen {
+  display: none;
+  align-items: center;
+  padding: 0 12px 0 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reproductor__volumen {
+    display: flex;
+  }
+}
+
+.reproductor__volumen input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 84px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--dorado) var(--nivel), rgba(176, 141, 87, 0.25) var(--nivel));
+  cursor: pointer;
+}
+
+.reproductor__volumen input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--blanco-calido);
+  border: 1.5px solid var(--dorado);
+}
+
+.reproductor__volumen input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--blanco-calido);
+  border: 1.5px solid var(--dorado);
+}
+
+.reproductor__volumen input:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 6px;
+}
+
+@keyframes barra {
+  0%,
+  100% {
+    transform: scaleY(0.6);
+  }
+  50% {
+    transform: scaleY(2.6);
+  }
+}
+
+@keyframes halo {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes reproductor-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reproductor--sonando .reproductor__ecualizador span,
+  .reproductor--sonando .reproductor__boton::after {
+    animation: none;
+  }
+}

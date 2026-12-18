@@ -1,0 +1,45 @@
+/* ============================================================
+   IDENTIDAD VISUAL — colores y tipografías
+   Cambia estos valores para ajustar toda la invitación.
+   ============================================================ */
+
+:root {
+  /* Paleta */
+  --dorado: #b08d57;
+  --dorado-claro: #d8bd8a;
+  --dorado-oscuro: #8a6a3d;
+  --champana: #e9dcc7;
+  --marfil: #fff9ef;
+  --blanco-calido: #fffcf7;
+  --vino: #8f2635;
+  --rosa-empolvado: #d9a5a0;
+  --rosa-texto: #a35a57; /* rosa oscuro legible para etiquetas */
+  --rubor: #f8e8e4; /* fondo rosado muy suave */
+  --rubor-claro: #fcf3f0;
+
+  /* Texto */
+  --texto: #4a3a28;
+  --texto-suave: #7d6a52;
+
+  /* Degradado metálico para títulos, marcos y botones */
+  --oro-metalico: linear-gradient(
+    120deg,
+    #8a6a3d 0%,
+    #b08d57 22%,
+    #e6cf9f 45%,
+    #b08d57 62%,
+    #d8bd8a 80%,
+    #9a7646 100%
+  );
+  --oro-boton: linear-gradient(135deg, #8a6a3d 0%, #a8834e 40%, #b08d57 60%, #8a6a3d 100%);
+
+  /* Tipografías */
+  --fuente-titulos: 'Cormorant Garamond', 'Times New Roman', Georgia, serif; /* títulos y nombres */
+  --fuente-especial: 'Great Vibes', 'Brush Script MT', cursive; /* mensajes especiales */
+  --fuente-info: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif; /* datos informativos */
+
+  /* Medidas */
+  --ancho-contenido: 560px;
+  --sombra-suave: 0 24px 50px -28px rgba(90, 62, 28, 0.35);
+  --transicion-elegante: cubic-bezier(0.22, 0.8, 0.26, 1);
+}

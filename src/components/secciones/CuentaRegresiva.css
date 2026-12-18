@@ -1,0 +1,112 @@
+.cuenta {
+  margin: 34px auto 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 12px);
+}
+
+.cuenta__unidad {
+  position: relative;
+  width: clamp(62px, 17.5vw, 92px);
+  padding: 16px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #fffaf8 0%, var(--rubor) 100%);
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  box-shadow: var(--sombra-suave);
+}
+
+.cuenta__unidad::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 0.5px solid rgba(217, 165, 160, 0.8);
+  pointer-events: none;
+}
+
+.cuenta__numero {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: clamp(32px, 9vw, 44px);
+  line-height: 1;
+  color: var(--dorado);
+  font-variant-numeric: tabular-nums lining-nums;
+  animation: cambio-numero 0.5s ease;
+}
+
+.cuenta__etiqueta {
+  font-family: var(--fuente-info);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.cuenta__separador {
+  align-self: center;
+  margin-top: -14px;
+  font-size: 8px;
+  color: var(--rosa-empolvado);
+}
+
+.cuenta__pie {
+  margin: 22px 0 0;
+  font-variant-numeric: lining-nums;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--texto-suave);
+}
+
+.cuenta__final {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cuenta__final-texto {
+  margin: 0;
+  max-width: 380px;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+@keyframes cambio-numero {
+  from {
+    opacity: 0.25;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cuenta__tarjeta {
+  padding-left: clamp(12px, 4vw, 48px) !important;
+  padding-right: clamp(12px, 4vw, 48px) !important;
+}
+
+@media (max-width: 440px) {
+  .cuenta {
+    gap: 7px;
+  }
+  .cuenta__separador {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuenta__numero {
+    animation: none;
+  }
+}

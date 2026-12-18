@@ -1,0 +1,50 @@
+.petalos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petalos__item {
+  position: absolute;
+  top: -6%;
+  border-radius: 80% 0 80% 0;
+  opacity: 0;
+  animation-name: petalo-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.petalos__item--rojo {
+  background: linear-gradient(135deg, #b04052, #8f2635 60%, #6a1724);
+}
+
+.petalos__item--rosa {
+  background: linear-gradient(135deg, #f2d2ce, #d9a5a0 60%, #bf8580);
+}
+
+@keyframes petalo-caer {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(26px, 55vh) rotate(160deg);
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-14px, 110vh) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petalos {
+    display: none;
+  }
+}
