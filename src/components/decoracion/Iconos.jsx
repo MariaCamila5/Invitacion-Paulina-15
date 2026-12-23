@@ -93,3 +93,17 @@ export function IconoVestido(props) {
     </svg>
   );
 }
+
+/** Sobre con sello rosado (lluvia de sobres) */
+export function IconoSobre(props) {
+  return (
+    <svg viewBox="0 0 72 52" fill="none" stroke="url(#oro)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}>
+      <rect x="4" y="8" width="64" height="40" rx="3" />
+      <path d="M4.5 9.5 L36 31 L67.5 9.5" />
+      <path d="M5 47 L28 26 M67 47 L44 26" strokeWidth="0.8" opacity="0.7" />
+      <path d="M12 3 v4 M10 5 h4 M60 2 v3 M58.5 3.5 h3" strokeWidth="0.9" opacity="0.8" />
+      <circle cx="36" cy="31" r="6.5" fill="url(#rosa-empolvado)" stroke="url(#oro)" strokeWidth="0.9" />
+      <path d="M36 34.2 c -3.2 -2.2 -3.6 -4.2 -2.4 -5.2 c 1 -0.8 2 -0.3 2.4 0.5 c 0.4 -0.8 1.4 -1.3 2.4 -0.5 c 1.2 1 0.8 3 -2.4 5.2 Z" fill="#FFFCF7" stroke="none" />
+    </svg>
+  );
+}

@@ -64,3 +64,27 @@
   align-items: center;
   gap: 8px;
 }
+
+/* Sugerencia de regalo: lluvia de sobres */
+.regalo {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.regalo__icono {
+  width: 66px;
+  height: auto;
+  margin: 24px 0 14px;
+}
+
+.regalo .etiqueta {
+  margin-bottom: 4px;
+}
+
+.regalo__titulo {
+  margin: 0;
+  font-size: clamp(40px, 11vw, 52px);
+  padding: 0 0.15em;
+}

@@ -4,11 +4,11 @@ import Revelar from '../decoracion/Revelar.jsx';
 import Marco from '../decoracion/Marco.jsx';
 import EsquinasRosas from '../decoracion/EsquinasRosas.jsx';
 import Rosa from '../decoracion/Rosa.jsx';
-import { IconoTraje, IconoVestido } from '../decoracion/Iconos.jsx';
+import { IconoTraje, IconoVestido, IconoSobre } from '../decoracion/Iconos.jsx';
 import './CodigoVestuario.css';
 
 export default function CodigoVestuario() {
-  const { vestuario } = invitacion;
+  const { vestuario, regalo } = invitacion;
 
   return (
     <section className="seccion" id="vestuario" aria-labelledby="titulo-vestuario">
@@ -37,6 +37,13 @@ export default function CodigoVestuario() {
 
           <p className="vestuario__texto">{vestuario.texto}</p>
           <p className="vestuario__color">{vestuario.color}</p>
+        </Revelar>
+
+        <Revelar retraso={250} className="regalo">
+          <Ornamento ancho={130} />
+          <IconoSobre className="regalo__icono" />
+          <span className="etiqueta">{regalo.etiqueta}</span>
+          <p className="regalo__titulo texto-script texto-oro">{regalo.titulo}</p>
         </Revelar>
         </Marco>
       </div>

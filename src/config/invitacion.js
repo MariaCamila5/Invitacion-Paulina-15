@@ -69,6 +69,12 @@ export const invitacion = {
     color: 'Todos de negro.',
   },
 
+  // Sugerencia de regalo (se muestra en la tarjeta del código de vestuario)
+  regalo: {
+    etiqueta: 'Sugerencia de regalo',
+    titulo: 'Lluvia de sobres',
+  },
+
   // 06. Confirmación de asistencia por WhatsApp
   confirmacion: {
     // Número con indicativo de país (57 = Colombia), sin espacios ni signos.
@@ -95,7 +101,7 @@ export const invitacion = {
   despedida: {
     titulo: 'Gracias',
     texto:
-      'Gracias por ser parte de mi historia y por acompañarme en el comienzo de esta nueva etapa. Te espero para celebrar juntos una noche llena de fe, alegría y amor.',
+      'Gracias por ser parte de mi historia y por acompañarme en el comienzo de esta nueva etapa. Te espero para celebrar juntos una noche llena de alegría y amor.',
     firma: 'Con cariño,',
   },
 
